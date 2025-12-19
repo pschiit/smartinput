@@ -1,3 +1,10 @@
 <resources>
     <string name="app_name">SmartInput</string>
+    <string name="no_host_connected">No host connected</string>
+    <string name="link_off_icon">link off icon</string>
+    <string name="keyboard_icon">keyboard icon</string>
+    <string name="mouse_icon">Mouse icon</string>
+    <string name="devices">Devices</string>
+    <string name="bluetooth_icon">Bluetooth icon</string>
+    <string name="add_icon">Add icon</string>
 </resources>

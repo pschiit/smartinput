@@ -14,9 +14,14 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BluetoothDisabled
+import androidx.compose.ui.Modifier
 import androidx.core.content.getSystemService
+import com.pschiit.smartinput.device.Device
+import com.pschiit.smartinput.device.DeviceViewModel
+import com.pschiit.smartinput.deviceselection.DeviceSelectionViewModel
 import com.pschiit.smartinput.ui.SmartInputNavHost
 import com.pschiit.smartinput.ui.WarningButton
 import com.pschiit.smartinput.ui.theme.SmartInputTheme
@@ -27,7 +32,11 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        val viewModel = SmartInputViewModel()
+        val deviceViewModel = DeviceViewModel(Device(getString(R.string.no_host_connected)))
+        val deviceSelectionViewModel = DeviceSelectionViewModel(listOf(
+            Device("Device 1"),
+            Device("Device 2"),
+        ))
 
         val bluetoothAdapter = getSystemService<BluetoothManager>()?.adapter
         if (bluetoothAdapter != null) {
@@ -55,10 +64,10 @@ class MainActivity : ComponentActivity() {
                     ActivityResultContracts.RequestPermission()
                 ) {
                     if(bluetoothAdapter.isEnabled.not()){
-                        viewModel.updateWarningButton(enableBluetoothWarning)
+                        deviceSelectionViewModel.updateWarningButton(enableBluetoothWarning)
                         intentLauncher.launch(Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE))
                     }else{
-                        viewModel.updateWarningButton(null)
+                        deviceSelectionViewModel.updateWarningButton(null)
                     }
                 }
 
@@ -70,9 +79,9 @@ class MainActivity : ComponentActivity() {
                 }
             )
             if(checkSelfPermission(bluetoothPermission) == PackageManager.PERMISSION_DENIED){
-                viewModel.updateWarningButton(permissionWarning)
+                deviceSelectionViewModel.updateWarningButton(permissionWarning)
             }else if(bluetoothAdapter.isEnabled.not()){
-                viewModel.updateWarningButton(enableBluetoothWarning)
+                deviceSelectionViewModel.updateWarningButton(enableBluetoothWarning)
             }
 
             bluetoothBroadcastReceiver = object : BroadcastReceiver(){
@@ -81,10 +90,10 @@ class MainActivity : ComponentActivity() {
                         val stateOn = BluetoothAdapter.STATE_ON == intent.getIntExtra(
                             BluetoothAdapter.EXTRA_STATE,
                             BluetoothAdapter.ERROR)
-                        val activeWarning = viewModel.smartInputState.value.warningButton
+                        val activeWarning = deviceSelectionViewModel.state.value.warningButton
                         if(activeWarning == enableBluetoothWarning
                             || activeWarning == null){
-                            viewModel.updateWarningButton(
+                            deviceSelectionViewModel.updateWarningButton(
                                 if(stateOn) null else enableBluetoothWarning)
                         }
                     }
@@ -99,7 +108,9 @@ class MainActivity : ComponentActivity() {
         setContent {
             SmartInputTheme {
                 SmartInputNavHost(
-                    viewModel = viewModel)
+                    deviceViewModel = deviceViewModel,
+                    deviceSelectionViewModel = deviceSelectionViewModel,
+                    modifier = Modifier.imePadding())
             }
         }
     }

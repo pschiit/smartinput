@@ -1,10 +1,11 @@
-package com.pschiit.smartinput.ui
+package com.pschiit.smartinput.device.ui
 
 import android.view.inputmethod.InputMethodManager
-import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Error
 import androidx.compose.material.icons.filled.Keyboard
 import androidx.compose.material.icons.filled.LinkOff
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -23,13 +24,15 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.core.content.getSystemService
-import com.pschiit.smartinput.Device
+import com.pschiit.smartinput.device.Device
 import com.pschiit.smartinput.R
+import com.pschiit.smartinput.device.DeviceState
+import com.pschiit.smartinput.ui.WarningButton
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DeviceScreen(
-    device: Device,
+    state: DeviceState,
     navigateToDeviceSelection: () -> Unit,
     modifier: Modifier = Modifier) {
     val context = LocalContext.current
@@ -48,7 +51,7 @@ fun DeviceScreen(
                         shape = RoundedCornerShape(16.dp),
                     ) {
                         Text(
-                            text = device.name.ifEmpty { stringResource(R.string.no_host_connected) }
+                            text = state.device.name
                         )
                     }
                 },
@@ -77,9 +80,15 @@ fun DeviceScreen(
         },
         modifier = modifier,
     ) { innerPadding ->
-        LayoutScreen(
+        Column(
             modifier = Modifier.padding(innerPadding)
-        )
+        ){
+            if(state.warningButton != null){
+                WarningButton(state.warningButton)
+            }
+            DeviceLayout(
+            )
+        }
     }
 }
 
@@ -87,6 +96,13 @@ fun DeviceScreen(
 @Composable
 fun DeviceScreenPreview() {
     DeviceScreen(
-        device = Device(""),
-        navigateToDeviceSelection = {})
+        state = DeviceState(
+            device = Device(stringResource(R.string.no_host_connected)),
+            warningButton = WarningButton(
+                imageVector = Icons.Filled.Error,
+                text = "Error Message",
+                onClick = {})
+        ),
+        navigateToDeviceSelection = {},
+    )
 }

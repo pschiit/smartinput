@@ -1,4 +1,4 @@
-package com.pschiit.smartinput.ui
+package com.pschiit.smartinput.device.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -20,7 +20,7 @@ import androidx.compose.ui.unit.dp
 import com.pschiit.smartinput.R
 
 @Composable
-fun LayoutScreen(modifier: Modifier = Modifier) {
+fun DeviceLayout(modifier: Modifier = Modifier) {
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier
@@ -36,7 +36,7 @@ fun LayoutScreen(modifier: Modifier = Modifier) {
             Icon(
                 imageVector = Icons.Filled.Mouse,
                 contentDescription = stringResource(R.string.mouse_icon),
-                tint = MaterialTheme.colorScheme.background,
+                tint = MaterialTheme.colorScheme.onPrimary,
                 modifier = Modifier
                     .size(32.dp)
             )
@@ -46,6 +46,6 @@ fun LayoutScreen(modifier: Modifier = Modifier) {
 
 @Preview
 @Composable
-fun LayoutScreenPreview() {
-    LayoutScreen()
+fun DeviceLayoutPreview() {
+    DeviceLayout()
 }

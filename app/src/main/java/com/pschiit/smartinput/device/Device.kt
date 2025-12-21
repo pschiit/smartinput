@@ -1,4 +1,4 @@
-package com.pschiit.smartinput
+package com.pschiit.smartinput.device
 
 import kotlinx.serialization.Serializable
 

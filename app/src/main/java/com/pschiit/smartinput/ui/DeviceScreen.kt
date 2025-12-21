@@ -1,5 +1,6 @@
 package com.pschiit.smartinput.ui
 
+import android.view.inputmethod.InputMethodManager
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -17,9 +18,11 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults.topAppBarColors
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.core.content.getSystemService
 import com.pschiit.smartinput.Device
 import com.pschiit.smartinput.R
 
@@ -27,8 +30,11 @@ import com.pschiit.smartinput.R
 @Composable
 fun DeviceScreen(
     device: Device,
-    onNavigateToDeviceSelection: () -> Unit,
+    navigateToDeviceSelection: () -> Unit,
     modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    val inputMethodManager = context.getSystemService<InputMethodManager>()
+
     Scaffold(
         topBar = {
             TopAppBar(
@@ -38,7 +44,7 @@ fun DeviceScreen(
                 ),
                 title = {
                     TextButton(
-                        onClick = onNavigateToDeviceSelection,
+                        onClick = navigateToDeviceSelection,
                         shape = RoundedCornerShape(16.dp),
                     ) {
                         Text(
@@ -48,7 +54,7 @@ fun DeviceScreen(
                 },
                 navigationIcon = {
                     IconButton(
-                        onClick = onNavigateToDeviceSelection) {
+                        onClick = navigateToDeviceSelection) {
                         Icon(
                             imageVector = Icons.Filled.LinkOff,
                             contentDescription = stringResource(R.string.link_off_icon),
@@ -57,7 +63,9 @@ fun DeviceScreen(
                     }
                 },
                 actions = {
-                    IconButton(onClick = { }) {
+                    IconButton(onClick = {
+                        inputMethodManager?.toggleSoftInput(0,0)
+                    }) {
                         Icon(
                             imageVector = Icons.Filled.Keyboard,
                             contentDescription = stringResource(R.string.keyboard_icon),
@@ -67,7 +75,7 @@ fun DeviceScreen(
                 }
             )
         },
-        modifier = modifier.imePadding(),
+        modifier = modifier,
     ) { innerPadding ->
         LayoutScreen(
             modifier = Modifier.padding(innerPadding)
@@ -80,5 +88,5 @@ fun DeviceScreen(
 fun DeviceScreenPreview() {
     DeviceScreen(
         device = Device(""),
-        onNavigateToDeviceSelection = {})
+        navigateToDeviceSelection = {})
 }

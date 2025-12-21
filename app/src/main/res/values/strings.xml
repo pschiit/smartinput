@@ -7,4 +7,6 @@
     <string name="devices">Devices</string>
     <string name="bluetooth_icon">Bluetooth icon</string>
     <string name="add_icon">Add icon</string>
+    <string name="enable_bluetooth_warning">Click here to enable bluetooth to control a bluetooth device.</string>
+    <string name="permission_bluetooth_warning">Click here to allow bluetooth support for the application to control a bluetooth device.</string>
 </resources>
